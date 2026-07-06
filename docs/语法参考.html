@@ -305,3 +305,130 @@
 <tr><td><code>[[[特定文字]]]</code></td><td>特定文字</td><td>错误的用法－这样会直接连到网站首页</td></tr>
 </table>
 
+<h3>URLs</h3>
+
+<table>
+<tr><th>你所打的</th><th>你所见到的</th><th>描述</th></tr>
+<tr><td><code>[[[http://www.wikidot.com | Wikidot]]]</code></td><td>Wikidot</td><td>命名连结</td></tr>
+<tr><td><code>[[[*http://www.wikidot.com | Wikidot]]]</code></td><td>Wikidot</td><td>命名链接，会开新窗口/分页</td></tr>
+<tr><td><code>[[[/category:page/option1/option2 | link text]]]</code></td><td>link text</td><td>用短连结去打开网站内连结，不用加http。</td></tr>
+<tr><td><code>http://www.wikidot.com</code></td><td>http://www.wikidot.com</td><td>直接上连结</td></tr>
+<tr><td><code>[http://www.wikidot.com wikidot]</code></td><td>wikidot</td><td>命名连结</td></tr>
+<tr><td><code>*http://www.wikidot.com</code><br><code>[*http://www.wikidot.com wikidot]</code></td><td>http://www.wikidot.com<br>wikidot</td><td>开新窗口</td></tr>
+<tr><td><code>[# empty link]</code></td><td>empty link</td><td>连到 href="javascript:;"</td></tr>
+<tr><td><code>[/category:page/option1/option2 link text]</code></td><td>link text</td><td>用短连结去打开网站内连结，不用加http。</td></tr>
+</table>
+
+<h3>锚点</h3>
+<p>用 <code>[[# 锚点名称(英语)]]</code> 语法设置锚点。要前往锚点则用 <code>[#锚点名称(英语) 显示的文字]</code></p>
+
+<h2>图片</h2>
+
+<h3>单张图片</h3>
+<p>使用以下格式插入图片：</p>
+
+<pre>[[image 图源 属性1="数值1" 属性2="数值2" ...]]</pre>
+
+<p>而(在这里)能用的上的属性有:</p>
+
+<table>
+<tr><th>属性</th><th>能用的数值</th><th>例子</th><th>描述</th></tr>
+<tr><td>link</td><td>维基页面名称或URL</td><td><code>"wiki-page"</code><br><code>"http://www.example.com"</code><br><code>"#anchor"</code><br><code>"#"</code></td><td>点图前往其他页面或网址; 在前面加上'*'就能开新窗口；可以选择连至页内的锚点</td></tr>
+<tr><td>width</td><td>像素数</td><td><code>"200px"</code></td><td>强制设定图片宽度</td></tr>
+<tr><td>height</td><td>像素数</td><td><code>"200px"</code></td><td>强制设定图片高度</td></tr>
+</table>
+
+<p><em>而图源</em> 可以用下面的其中之一：</p>
+
+<table>
+<tr><th>图源</th><th>格式</th><th>例子</th><th>描述</th></tr>
+<tr><td>URL 地址</td><td>任何有效的URL地址</td><td><code>http://www.example.com/image.jpg</code></td><td>显示目标网址的图片（原创页面请不要直接链接到wikidot以外的图片）</td></tr>
+<tr><td>本页附件</td><td><code>文件名</code></td><td><code>exampleimage.jpg</code></td><td>显示上传到此页的图片</td></tr>
+<tr><td>他页附件</td><td><code>///其他页名/文件名</code></td><td><code>/another-page/exampleimage.jpg</code></td><td>显示上传到其他页面的图片</td></tr>
+</table>
+
+<p>你也能设定图片的位置：</p>
+<ul>
+<li><code>[[=image…</code> - 置中</li>
+<li><code>[[&lt;image…</code> - 靠左</li>
+<li><code>[[&gt;image…</code> - 靠右</li>
+<li><code>[[f&lt;image…</code> - 靠左(被文字包围)</li>
+<li><code>[[f&gt;image…</code> - 靠右(被文字包围)</li>
+</ul>
+
+<p>而在这个维基中用的最多的是这种插图方块：</p>
+
+<pre>[[include component:image-block name=图源 |caption=描述]]</pre>
+
+<p>还有这种：</p>
+
+<pre>[[div style="float:right; margin:0 2em 1em 2em; width:300px; border:0;"]]
+|||| [[image URL图源  width="300px"]] ||
+||||~ 描述 ||
+[[/div]]</pre>
+
+<h2>笔记</h2>
+<p>使用 <code>[[note]] … [[/note]]</code>(这两个都要独自放一行) 来造一栏笔记。</p>
+
+<p>例子: 稀金与北极星与漫长冬夜的终结。</p>
+
+<h2>HTML 方块</h2>
+<p>用 <code>[[html]] … [[/html]]</code>(这两个都要独自放一行)做出HTML方块。HTML方块能令你更好地使用 HTML语法。</p>
+
+<pre>[[html]]
+&lt;h1&gt;Custom HTML&lt;/h1&gt;
+&lt;p&gt;Something else&lt;/p&gt;
+&lt;img src="anything.png" alt="hello ;-)"/&gt;
+[[/html]]</pre>
+
+<p>在HTML方块里，维基语法是用不了的。</p>
+
+<pre>[[html]]
+&lt;div style="background-color: black; color: lightgreen"&gt;
+&lt;p&gt;这是个例子&lt;/p&gt;
+&lt;/div&gt;
+[[/html]]</pre>
+
+<p>每个HTML方块都有自己的URL。你可以右点方框然后在"本页框"点"只显示本页框"去查找其网址(firefox)。</p>
+
+<h2>代码方块</h2>
+<p>用 <code>[[code]]…[[/code]]</code>(这两个都要独自放一行)做出代码方块。</p>
+
+<pre>我要用左手打破你的幻想！</pre>
+
+<p>在代码方块里，<em>除了</em>[[include]]以外的所有维基代码都是直接显示而没有效果。</p>
+
+<h2>表格</h2>
+
+<h3>简单表格</h3>
+<p>你能用"||"去建立表格：</p>
+
+<pre>||~ 标题 1 ||~ 标题 2 ||~ 标题 3 ||
+|| 内容 1 || 内容 2 || 内容 3 ||
+|||| 长内容 4 || 内容 5 ||
+||内容 6 |||| 长内容  7 ||
+|||||| 超长 _
+内容 8||</pre>
+
+<table>
+<tr><th>标题 1</th><th>标题 2</th><th>标题 3</th></tr>
+<tr><td>内容 1</td><td>内容 2</td><td>内容 3</td></tr>
+<tr><td colspan="2">长内容 4</td><td>内容 5</td></tr>
+<tr><td>内容 6</td><td colspan="2">长内容 7</td></tr>
+<tr><td colspan="3">超长<br>内容 8</td></tr>
+</table>
+
+<p>在行尾加" _"能在表格内开新行(如上例)。</p>
+
+<h2>格式要素</h2>
+
+<h3>靠左，右，置中及左右对齐</h3>
+
+<table>
+<tr><th>代码</th><th>效果</th></tr>
+<tr><td><code>[[&lt;]]<br>…<br>[[/&lt;]]</code></td><td>靠左</td></tr>
+<tr><td><code>[[&gt;]]<br>…<br>[[/&gt;]]</code></td><td>靠右</td></tr>
+<tr><td><code>[[=]]<br>…<br>[[/=]]</code></td><td>置中</td></tr>
+<tr><td><code>[[==]]<br>…<br>[[/==]]</code></td><td>左右对齐</td></tr>
+</table>
+
