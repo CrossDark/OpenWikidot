@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维基语法 - 规则怪谈档案馆</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #333;
+            background: #fff;
+        }
+        h1 { font-size: 2em; border-bottom: 2px solid #333; padding-bottom: 10px; margin-top: 0; }
+        h2 { font-size: 1.5em; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-top: 40px; }
+        h3 { font-size: 1.2em; margin-top: 30px; }
+        h4 { font-size: 1.1em; margin-top: 25px; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background: #f5f5f5; }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        blockquote {
+            border-left: 4px solid #ccc;
+            margin: 15px 0;
+            padding: 10px 20px;
+            background: #f9f9f9;
+            color: #555;
+        }
+        ul, ol { padding-left: 25px; }
+        li { margin: 5px 0; }
+        hr { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+        img { max-width: 100%; height: auto; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .note { background: #fffbe6; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; }
+        .source { color: #888; font-size: 0.9em; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+<h1>维基语法</h1>
+<p class="source">来源：规则怪谈档案馆 (rule-wiki.wikidot.com/wiki-syntax/)</p>
+
+<p>以下为Wikidot，即是这个维基所使用的系统里所有你会用的着的语法，合理使用则可以令你的文档变的精美又好看。</p>
+<p>在SCP基金会的现有版本上修改而来。</p>
+
+<h2>行内格式</h2>
+
+<table>
+<tr><th>你所打的文字</th><th>你将看见的文字</th></tr>
+<tr><td><code>//斜体//</code></td><td><em>斜体</em></td></tr>
+<tr><td><code>**粗体**</code></td><td><strong>粗体</strong></td></tr>
+<tr><td><code>//**粗斜体**//</code></td><td><em><strong>粗斜体</strong></em></td></tr>
+<tr><td><code>__底线__</code></td><td><u>底线</u></td></tr>
+<tr><td><code>--删除线--</code></td><td><del>删除线</del></td></tr>
+<tr><td><code>{{等宽字(monospaced text)}}</code>(英语限定)</td><td><code>(monospaced text)</code></td></tr>
+<tr><td><code>[[span style="font-family:Microsoft YaHei"]]中文等宽字[[/span]]</code></td><td><span style="font-family:Microsoft YaHei">中文等宽字</span></td></tr>
+<tr><td><code>普通^^上标^^</code></td><td>普通<sup>上标</sup></td></tr>
+<tr><td><code>普通,,下标,,</code></td><td>普通<sub>下标</sub></td></tr>
+<tr><td><code>[!-- 不可见内容 --]</code></td><td></td></tr>
+<tr><td><code>[[span style="color:red"]]自定义//span//元素[[/span]]</code></td><td><span style="color:red">自定义<em>span</em>元素</span></td></tr>
+<tr><td><code>##blue|预设## 或 ##44FF88|自定义色码## 颜色</code></td><td><span style="color:blue">预设</span> 或 <span style="color:#44FF88">自定义色码</span> 颜色</td></tr>
+</table>
+
+<p>下列格式为 Devanos提供添加的独特格式：</p>
+
+<table>
+<tr><th>你所打的文字</th><th>你将看见的文字</th></tr>
+<tr><td><code>[[span class="ruby"]]拼音或其他文字标示[[span class="rt"]]Pīnyīn huò qítā wénzì biāoshì[[/span]][[/span]]</code></td><td><ruby>拼音或其他文字标示<rt>Pīnyīn huò qítā wénzì biāoshì</rt></ruby></td></tr>
+<tr><td><code>[[span class="keycap"]]Ctrl[[/span]] + [[span class="keycap"]]C[[/span]]</code></td><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td></tr>
+</table>
+
+<h2>字体大小</h2>
+<p>字体大小可以用 <code>[[size … ]]</code> … <code>[[/size]]</code> 设定。</p>
+
+<h3>相对字体大小</h3>
+<p>相对字体大小基于现时的字体 — 它们放大或缩小目前的字体大小。用 <code>[[size smaller]]</code>，<code>[[size larger]]</code>，<code>[[size <em>n</em> em]]</code>，或 <code>[[size <em>n</em> %]]</code> (<em>n</em> 是1-5位连小数点的数字)去指定相对字体大小。</p>
+
+<table>
+<tr><th>你所打的文字</th><th>你将看见的文字</th></tr>
+<tr><td><code>[[size smaller]]更小的字[[/size]]</code></td><td><small>更小的字</small></td></tr>
+<tr><td><code>[[size larger]]更大的字[[/size]]</code></td><td><big>更大的字</big></td></tr>
+<tr><td><code>[[size 80%]]原来大小的80%[[/size]]</code></td><td><span style="font-size:80%">原来大小的80%</span></td></tr>
+<tr><td><code>[[size 100%]]原来大小的100%[[/size]]</code></td><td><span style="font-size:100%">原来大小的100%</span></td></tr>
+<tr><td><code>[[size 150%]]原来大小的150%[[/size]]</code></td><td><span style="font-size:150%">原来大小的150%</span></td></tr>
+<tr><td><code>[[size 0.8em]]原来大小的80%[[/size]]</code></td><td><span style="font-size:0.8em">原来大小的80%</span></td></tr>
+<tr><td><code>[[size 1em]]原来大小的100%[[/size]]</code></td><td><span style="font-size:1em">原来大小的100%</span></td></tr>
+<tr><td><code>[[size 1.5em]]原来大小的150%[[/size]]</code></td><td><span style="font-size:1.5em">原来大小的150%</span></td></tr>
+</table>
+
+<h3>绝对字体大小</h3>
+<p>绝对字体大小并 <em>不</em> 基于现时的字体。用 <code>[[size xx-small]]</code>，<code>[[size x-small]]</code>，<code>[[size small]]</code>，<code>[[size large]]</code>，<code>[[size x-large]]</code>，<code>[[size xx-large]]</code>，或 <code>[[size <em>n</em> px]]</code> (<em>n</em> 是1-5位连小数点的数字)去指定绝对字体大小。</p>
+
+<table>
+<tr><th>你所打的文字</th><th>你将看见的文字</th></tr>
+<tr><td><code>[[size xx-small]]微型字[[/size]]</code></td><td><span style="font-size:xx-small">微型字</span></td></tr>
+<tr><td><code>[[size x-small]]超小型字[[/size]]</code></td><td><span style="font-size:x-small">超小型字</span></td></tr>
+<tr><td><code>[[size small]]小型字[[/size]]</code></td><td><span style="font-size:small">小型字</span></td></tr>
+<tr><td><code>[[size large]]大型字[[/size]]</code></td><td><span style="font-size:large">大型字</span></td></tr>
+<tr><td><code>[[size x-large]]超大型字[[/size]]</code></td><td><span style="font-size:x-large">超大型字</span></td></tr>
+<tr><td><code>[[size xx-large]]巨型字[[/size]]</code></td><td><span style="font-size:xx-large">巨型字</span></td></tr>
+<tr><td><code>[[size 7px]]7像素大小字型[[/size]]</code></td><td><span style="font-size:7px">7像素大小字型</span></td></tr>
+<tr><td><code>[[size 18.75px]]18.75像素大小字型[[/size]]</code></td><td><span style="font-size:18.75px">18.75像素大小字型</span></td></tr>
+</table>
+
+<h2>段落及换行</h2>
+<p><strong>段落间以换行两次分隔开。</strong> 换行一次则是新的一行。</p>
+
+<pre>第一段。啊device啊这是人类啊哦，bro也没杀人这局...这局没有人类了只有只有，只有沟槽的野榜只有...啊！！！我在看什么我你的
+
+第二段。device交锋了包点的补枪没有进行补枪staeher一个大拉他的脚步已经被听到了staehr你的裤子里面是汗还是尿呢我的天啊是尿啊全都是尿啊没有一滴汗我草这都不敢拉出来大拉去补啊（拍手）这都不补啊哎呦我草这都输了没有黑暗中的鼠光了没有群星闪耀了
+下一行。
+另一行。</pre>
+
+<h2>标点符号</h2>
+
+<table>
+<tr><th>你所打的</th><th>你得到的</th></tr>
+<tr><td><code>``引号''</code></td><td>"引号"</td></tr>
+<tr><td><code>`引号'</code></td><td>'引号'</td></tr>
+<tr><td><code>,,引号''</code></td><td>„引号"</td></tr>
+<tr><td><code>&lt;&lt;引号&gt;&gt;</code></td><td>«引号»</td></tr>
+<tr><td><code>&gt;&gt;引号&lt;&lt;</code></td><td>»引号«</td></tr>
+<tr><td><code>点点点...</code></td><td>点点点…</td></tr>
+<tr><td><code>破折 -- 号</code></td><td>破折 — 号</td></tr>
+</table>
+
+<p>注：破折号两边要留空格。</p>
+
+<h2>直接显示文字</h2>
+<p>如果想直接显示语法而不是解析它，用两个@@包围它。</p>
+
+<pre>这段//字//已**解析**。
+
+@@这段//字//没**解析**。@@</pre>
+
+<p>这段 <em>字</em> 已 <strong>解析</strong>。</p>
+<p><code>@@这段//字//没**解析**。@@</code></p>
+
+<h2>注释</h2>
+<p>注释并不会出现于已编译版本上。使用 <code>[!-- ... --]</code> 结构加上注释，就如：</p>
+
+<pre>[!--
+这段字不会被编译出来。
+--]</pre>
+
+<h2>标题</h2>
+<p>在每行开头加上"+"号就能将之变成标题，加号的数量决定标题的等级。</p>
+
+<pre>+ 1级标题
+++ 2级标题
++++ 3级标题
+++++ 4级标题
++++++ 5级标题
+++++++ 6级标题</pre>
+
+<h2>内容列表(Table of Content)</h2>
+<p>要列出每个标题，以及到达该处的连结，就在一行空行加上内容列表。</p>
+
+<pre>[[toc]]
+[[f&gt;toc]] - 靠右
+[[f&lt;toc]] - 靠左</pre>
+
+<p>要注意内容列表会造出叫"#toc"的书签。</p>
+<p>如果不想让特定标题出现在内容列表，在"+"号后加上"*"，就像：</p>
+
+<pre>+ 这会出现于内容列表里
++* 而这不会出现
+++* 这也不会</pre>
+
+<h2>水平线</h2>
+<p>用四个或以上的"-"号 (<code>----</code>)去拉出一条水平线。</p>
+
+<h2>列表</h2>
+
+<h3>无序列表</h3>
+<p>在每行开始加"*"去制作列表。在"*"前面加空格可以缩进一格。</p>
+
+<pre>* 事项1
+* 事项 2
+ * 事项 2.1</pre>
+
+<ul>
+<li>事项1</li>
+<li>事项2
+<ul><li>事项2.1</li></ul></li>
+</ul>
+
+<p>如果要在列表中弄一行以上，在行尾放"_"(要空格)，"_"后面不能放东西。</p>
+
+<pre>* 事项1 _
+另一行
+* 事项2
+ * 事项2.1</pre>
+
+<h3>有序列表</h3>
+<p>同样，你能在每行开始加"#"去制作有数字排序的列表。</p>
+
+<pre># 事项1
+# 事项2
+ # 事项2.1</pre>
+
+<ol>
+<li>事项1</li>
+<li>事项2
+<ol><li>事项2.1</li></ol></li>
+</ol>
+
+<p>如果要在列表中弄一行以上，在行尾放"_"(要空格)，"_"后面不能放东西。</p>
+
+<pre># 事项1 _
+另一行
+# 事项2
+ # 事项2.1</pre>
+
+<p>有序和无序的列表可以混用。</p>
+
+<h3>高级列表</h3>
+<p>你能用<code>[[ul]]</code> / <code>[[ol]]</code> 及 <code>[[li]]</code> 去建立高级列表。每个 <code>[[ul]]</code> / <code>[[ol]]</code> 及 <code>[[li]]</code> 都能放入 <em>class</em>，<em>data-</em> 及 <em>style</em> 参数。</p>
+
+<pre>[[ul]]
+ [[li class="item1" data-toggle="data1"]]Item1[[/li]]
+ [[li style="color: red;"]]Item 2[[/li]]
+  [[ul]]
+    [[li]]Item 2.1[[/li]]
+    [[li]]Item 2.2[[/li]]
+  [[/ul]]
+[[/ul]]</pre>
+
+<h3>定义列表</h3>
+
+<pre>: 事项1 : Something
+: 事项2 : Something else</pre>
+
+<p>如果要在列表中弄一行以上，在行尾放"_"(要空格)，"_"后面不能放东西。</p>
+
+<pre>: 事项1 : Something _
+另一行
+: 事项2 : Something else</pre>
+
+<h2>引用方块</h2>
+<p>在每行开头加上一个或以上的 <code>'>'</code> 再加上空格就能用引用方块括住文字。在文里加上""就能把句子分行存放方便编辑，显示出来时仍然是连在一起。别这么干，请使用<code>[[div class="blockquote"]]</code>。</p>
+
+<pre>電（いなづま）
+[[div class="blockquote"]]
+图鉴编号：74，晓型4号舰。
+
+游戏开始时可选的5艘舰娘之一。
+
+与姊妹舰的雷外型十分相似，初期提督们大多分辨不出谁是谁。
+[[div class="blockquote"]]
+电的台词中有句问提督是否和谁搞错就是由此而来。
+
+话说我为毛会去引用舰娘的介绍呢?
+[[/div]]
+[[/div]]</pre>
+
+<blockquote>
+<p>图鉴编号：74，晓型4号舰。游戏开始时可选的5艘舰娘之一。</p>
+<p>与姊妹舰的雷外型十分相似，初期提督们大多分辨不出谁是谁。</p>
+<blockquote>
+<p>电的台词中有句问提督是否和谁搞错就是由此而来。</p>
+<p>话说我为毛会去引用舰娘的介绍呢?</p>
+</blockquote>
+</blockquote>
+
+<h2>可折叠方块(Collapsible blocks)</h2>
+<p>如果加上 folded="no" 参数进去，那该段文字会默认展开，就像内容列表一样。加上hideLocation="both"的話，就能在段落兩端展開/收起文字了</p>
+
+<h2>连结</h2>
+
+<h3>内部连结</h3>
+<p>在Wikidot，要连到站内其他页面，要用三个'['和']'包围连结。</p>
+<p class="note">注意：页面名称 <strong>必须</strong> 为英语，如果你的页面标题是中文的话，请为它起个英语名字或其他什么英语作为页面名称。</p>
+
+<table>
+<tr><th>你所打的</th><th>你所见到的</th><th>描述</th></tr>
+<tr><td><code>[[[link-to-a-page]]]</code></td><td>link-to-a-page</td><td>用原本的页面名称</td></tr>
+<tr><td><code>[[[link "TO" a; pagE]]]</code></td><td>link "TO" a; pagE</td><td>自动转换成正确的页面名称</td></tr>
+<tr><td><code>[[[category: sample page]]]</code></td><td>sample page</td><td>连接到带有分类的页面</td></tr>
+<tr><td><code>[[[some page| 特定文字]]]</code></td><td>特定文字</td><td>使用特定文字(注：这种用法在中文wiki极重要！)</td></tr>
+<tr><td><code>[[[wiki syntax|维基语法]]]</code></td><td>维基语法</td><td>连到存在的页面</td></tr>
+<tr><td><code>[[[some page|]]]</code></td><td>some-page</td><td>用页面名称作为连结名称</td></tr>
+<tr><td><code>[[[wiki syntax#toc1|Section 1]]]</code></td><td>Section 1</td><td>连到锚点</td></tr>
+<tr><td><code>[[[wiki syntax#toc1]]]</code></td><td>wiki syntax</td><td>连到锚点</td></tr>
+<tr><td><code>[[[特定文字]]]</code></td><td>特定文字</td><td>错误的用法－这样会直接连到网站首页</td></tr>
+</table>
+
